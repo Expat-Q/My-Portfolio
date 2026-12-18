@@ -108,7 +108,49 @@ for(const event of ['All',...new Set(Object.values(events))]){
  const b=make('button',event);b.onclick=()=>filterPosts(event);$('.eventFilters').append(b)
 }
 filterPosts('All');
-for(const [i,name] of ['City under a shield','Tech Pharaoh','Ethereum colour study','Eid Mubarak','Crypto community safety'].entries()){
- const b=make('button','','piece'),pic=new Image();pic.loading='lazy';pic.src='art-'+i+'.webp';pic.alt=name;b.append(pic,make('strong',name));
- b.onclick=()=>{$('article').replaceChildren(make('h2',name),pic.cloneNode());modal.showModal();modal.scrollTop=0};$('#gallery').append(b)
+;(()=>{
+const work=[
+ ['handle','VeilX','Receive ZEC with your X handle','Social payments for tips, invoices and requests'],
+ ['nexplay','NexPlay','Go touch grass','NexPlay character relaxing on the grass with a skateboard'],
+ ['veloura','Veloura','December sale','Five-day countdown for Veloura Aesthetic Mall'],
+ ['privacy','VeilX','10 years of privacy','Zcash anniversary artwork with a gold ten over a desert landscape'],
+ ['ibe','Sports','Saint FC · Ibe Paul','Black and gold player signing announcement'],
+ ['invoice','VeilX','Get paid in ZEC','Illustrated Zcash character with a paid invoice'],
+ ['elite','Sports','Elite Summer Cup','Blue fixture poster for the third-place match and final'],
+ ['weekend','VeilX','Weekend tips','A wrapped gift and lock for private tipping'],
+ ['duo','Sports','Saint FC · Pelumi & Timothy','Paired player announcements in Saint FC colours'],
+ ...['City under a shield','Tech Pharaoh','Ethereum colour study','Eid Mubarak','Crypto community safety'].map((name,i)=>[i,'Illustrations',name,name])
+];
+const gallery=$('#gallery'),filters=$('.artFilters'),area=$('#detail article');
+let list,index;
+function picture([id,group,title,alt],lazy){
+ const img=new Image();img.loading=lazy?'lazy':'eager';img.alt=alt;
+ img.src=(typeof id==='number'?'art-':'design-')+id+'.webp';return img
 }
+function show(i){
+ const backward=i<index;index=(i+list.length)%list.length;
+ const item=list[index],controls=make('div','','artControls'),prev=make('button','← Previous'),next=make('button','Next →');
+ prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);
+ controls.append(prev,make('small',(index+1)+' / '+list.length),next);
+ const title=make('h2',item[2]);title.setAttribute('aria-live','polite');
+ const linkFull=link('Open full size ↗',picture(item,false).src);linkFull.target='_blank';linkFull.rel='noopener';
+ area.replaceChildren(title,picture(item,false),controls,linkFull);
+ if(!modal.open)modal.showModal();else (backward?prev:next).focus({preventScroll:true});
+ modal.scrollTop=0
+}
+modal.addEventListener('keydown',e=>{
+ if(!area.querySelector('.artControls')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();show(index+(e.key==='ArrowLeft'?-1:1))
+});
+function select(group){
+ list=work.filter(item=>group==='Featured'?item[1]!=='Illustrations':item[1]===group);
+ for(const b of filters.children)b.setAttribute('aria-pressed',String(b.textContent===group));
+ gallery.replaceChildren(...list.map((item,i)=>{
+ const b=make('button','','piece');b.append(picture(item,true),make('small',item[1]),make('strong',item[2]));b.onclick=()=>show(i);return b
+ }))
+}
+for(const group of ['Featured',...new Set(work.map(item=>item[1]))]){
+ const b=make('button',group);b.onclick=()=>select(group);filters.append(b)
+}
+select('Featured')
+})();

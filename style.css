@@ -228,3 +228,13 @@ body:has(dialog[open]){overflow:hidden}
 .cv{gap:12px;color:var(--accent);font-weight:700;min-height:46px}
 .cv small{font-size:11px;border:1px solid var(--line);padding:3px 6px;border-radius:5px}
 @media(max-width:820px){.analysisGrid{grid-template-columns:1fr;gap:8px}.caseActions{font-size:14px}.cvRow{margin-bottom:12px}}
+.artFilters,.artControls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.artFilters button,.artControls button{font-size:14px;font-weight:600;min-height:44px;padding:0 13px;border-radius:12px;background:var(--soft)}
+.artFilters button[aria-pressed=true]{background:var(--button);color:var(--on)}
+#gallery .piece{width:100%;min-width:0}
+#gallery .piece img{width:100%;height:auto;object-fit:contain;transition:translate .24s}
+#gallery .piece:hover img{translate:0 -4px}
+.piece small{display:block;color:var(--sub);margin:4px 0}
+.artControls{justify-content:space-between;margin:12px 0}
+.artControls+a{color:var(--accent);font-weight:600}
+@media(max-width:520px){#gallery{gap:20px 12px}.piece strong{font-size:14px}.artFilters button,.artControls button{font-size:13px;padding:0 9px}.piece img{margin-bottom:6px}}
